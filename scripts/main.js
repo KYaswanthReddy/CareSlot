@@ -1,7 +1,8 @@
 import { SPECIALTIES } from "../data/specialties.js";
 import { DOCTORS } from "../data/doctors.js";
 import { TESTIMONIALS } from "../data/testimonials.js";
-import { renderSpecialties, renderDoctors } from "./renderDoctors.js";
+import { renderSpecialties, renderDoctors, buildSlotKey } from "./renderDoctors.js";
+import { loadAppointments } from "./storage.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
 import { setupAppointmentsDrawer } from "./appointments.js";
@@ -68,9 +69,12 @@ function updateDirectory() {
     pill.classList.toggle("is-active", Boolean(isActive));
   });
 
+  const bookedKeys = new Set(
+    loadAppointments().map((item) => buildSlotKey(item.doctorId, item.slot))
+  );
   const filtered = filterDoctors(DOCTORS, state);
   renderSpecialties(specialtiesGrid, SPECIALTIES, state.specialty);
-  renderDoctors(doctorsGrid, filtered);
+  renderDoctors(doctorsGrid, filtered, bookedKeys);
 
   if (countEl) {
     const label = state.specialty === "all" ? "all specialties" : state.specialty;

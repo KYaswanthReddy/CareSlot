@@ -40,9 +40,16 @@ export function renderSpecialties(container, specialties, activeSpecialty) {
 }
 
 /**
+ * Build a unique lookup key for a booked doctor slot.
+ */
+export function buildSlotKey(doctorId, slot) {
+  return `${doctorId}::${slot}`;
+}
+
+/**
  * Render filtered doctor cards and slot pills into the doctors grid.
  */
-export function renderDoctors(container, doctors) {
+export function renderDoctors(container, doctors, bookedKeys = new Set()) {
   if (!container) return;
 
   if (!doctors.length) {
@@ -56,17 +63,27 @@ export function renderDoctors(container, doctors) {
   }
 
   container.innerHTML = doctors
-    .map(
-      (doc) => `
+    .map((doc) => {
+      const nextAvailable = doc.slots.find((slot) => !bookedKeys.has(buildSlotKey(doc.id, slot)));
+      const insurancesHtml = (doc.insurances || [])
+        .map((plan) => `<span class="insurance-tag">${plan}</span>`)
+        .join("");
+
+      return `
         <article class="doctor-card" data-doctor-id="${doc.id}">
           <div class="doctor-card__top">
             <div class="doctor-avatar" aria-hidden="true">${doc.initials}</div>
             <div>
-              <h3 class="doctor-card__name">${doc.name}</h3>
+              <div class="doctor-card__title-row">
+                <h3 class="doctor-card__name">${doc.name}</h3>
+                ${doc.verified ? '<span class="verified-badge" title="Verified CareSlot Clinician">✓ Verified</span>' : ""}
+              </div>
               <p class="doctor-card__spec">${doc.specialty} · ${doc.experience}</p>
               <p class="doctor-card__clinic">${doc.clinic} · ${doc.location}</p>
             </div>
           </div>
+
+          ${doc.bio ? `<p class="doctor-card__bio">${doc.bio}</p>` : ""}
 
           <div class="doctor-card__meta">
             <span>★ ${doc.rating.toFixed(2)} (${doc.reviews})</span>
@@ -74,20 +91,31 @@ export function renderDoctors(container, doctors) {
             <strong>${doc.fee} visit</strong>
           </div>
 
+          ${
+            doc.languages?.length || insurancesHtml
+              ? `<div class="doctor-card__tags">
+                  ${doc.languages?.length ? `<span class="lang-tag">Speaks: ${doc.languages.join(", ")}</span>` : ""}
+                  ${insurancesHtml}
+                </div>`
+              : ""
+          }
+
           <div class="doctor-card__slots" role="group" aria-label="Available slots for ${doc.name}">
             ${doc.slots
-              .map(
-                (slot) => `
+              .map((slot) => {
+                const isBooked = bookedKeys.has(buildSlotKey(doc.id, slot));
+                return `
                   <button
                     type="button"
-                    class="slot-btn"
+                    class="slot-btn ${isBooked ? "is-booked" : ""}"
                     data-book-doctor="${doc.id}"
                     data-book-slot="${slot}"
+                    ${isBooked ? "disabled title=\"Already in My Bookings\"" : ""}
                   >
-                    ${slot}
+                    ${isBooked ? `${slot} · Booked` : slot}
                   </button>
-                `
-              )
+                `;
+              })
               .join("")}
           </div>
 
@@ -95,12 +123,13 @@ export function renderDoctors(container, doctors) {
             type="button"
             class="btn btn--secondary btn--sm doctor-card__cta"
             data-book-doctor="${doc.id}"
-            data-book-slot="${doc.slots[0]}"
+            data-book-slot="${nextAvailable || doc.slots[0]}"
+            ${nextAvailable ? "" : "disabled"}
           >
-            Book Next Slot (${doc.slots[0]})
+            ${nextAvailable ? `Book Next Slot (${nextAvailable})` : "All Listed Slots Booked"}
           </button>
         </article>
-      `
-    )
+      `;
+    })
     .join("");
 }
