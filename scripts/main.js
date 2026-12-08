@@ -6,6 +6,7 @@ import { renderSpecialties, renderDoctors, buildSlotKey } from "./renderDoctors.
 import { renderClinics } from "./renderClinics.js";
 import { setupCareGuides } from "./renderGuides.js";
 import { setupPartnerModal } from "./partnerModal.js";
+import { setupOverlayEscapeHandler } from "./a11y.js";
 import { loadAppointments } from "./storage.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
@@ -215,21 +216,16 @@ function setupHeroPreviewCard() {
   });
 }
 
-function setupEscapeHandler() {
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    const bookingModal = document.getElementById("booking-modal");
-    const appointmentsDrawer = document.getElementById("appointments-drawer");
-    if (bookingModal && !bookingModal.hidden) bookingModal.hidden = true;
-    if (appointmentsDrawer && !appointmentsDrawer.hidden) appointmentsDrawer.hidden = true;
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
   setupHeroPreviewCard();
   setupFiltering();
-  setupEscapeHandler();
+  setupOverlayEscapeHandler([
+    "booking-modal",
+    "appointments-drawer",
+    "guide-modal",
+    "partner-modal",
+  ]);
   updateDirectory();
   renderClinics(document.getElementById("clinics-grid"), CLINICS);
   setupCareGuides();
