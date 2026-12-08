@@ -11,6 +11,8 @@ import { setupNewsletterForm } from "./newsletter.js";
 const state = {
   query: "",
   specialty: "all",
+  mode: "all",
+  sortBy: "rating",
 };
 
 function setupMobileMenu() {
@@ -37,14 +39,34 @@ function updateDirectory() {
   const doctorsGrid = document.getElementById("doctors-grid");
   const countEl = document.getElementById("doctors-result-count");
   const specialtySelect = document.getElementById("doctor-specialty-select");
+  const modeSelect = document.getElementById("doctor-mode-select");
+  const sortSelect = document.getElementById("doctor-sort-select");
   const searchInput = document.getElementById("doctor-search-input");
+  const quickPills = document.getElementById("quick-filter-pills");
 
   if (specialtySelect && specialtySelect.value !== state.specialty) {
     specialtySelect.value = state.specialty;
   }
+  if (modeSelect && modeSelect.value !== state.mode) {
+    modeSelect.value = state.mode;
+  }
+  if (sortSelect && sortSelect.value !== state.sortBy) {
+    sortSelect.value = state.sortBy;
+  }
   if (searchInput && searchInput.value !== state.query) {
     searchInput.value = state.query;
   }
+
+  quickPills?.querySelectorAll(".filter-pill").forEach((pill) => {
+    const quickQuery = pill.dataset.quickFilter;
+    const quickMode = pill.dataset.quickMode;
+    const isAllPill = quickQuery === "" && !quickMode;
+    const isActive = isAllPill
+      ? !state.query && state.mode === "all" && state.specialty === "all"
+      : (quickQuery && state.query.toLowerCase() === quickQuery.toLowerCase()) ||
+        (quickMode && state.mode === quickMode);
+    pill.classList.toggle("is-active", Boolean(isActive));
+  });
 
   const filtered = filterDoctors(DOCTORS, state);
   renderSpecialties(specialtiesGrid, SPECIALTIES, state.specialty);
@@ -52,9 +74,10 @@ function updateDirectory() {
 
   if (countEl) {
     const label = state.specialty === "all" ? "all specialties" : state.specialty;
+    const modeLabel = state.mode === "all" ? "" : ` · ${state.mode}`;
     countEl.textContent = `Showing ${filtered.length} clinician${
       filtered.length === 1 ? "" : "s"
-    } in ${label}.`;
+    } in ${label}${modeLabel}.`;
   }
 }
 
@@ -64,6 +87,9 @@ function setupFiltering() {
   const heroSpecialty = document.getElementById("hero-specialty");
   const searchInput = document.getElementById("doctor-search-input");
   const specialtySelect = document.getElementById("doctor-specialty-select");
+  const modeSelect = document.getElementById("doctor-mode-select");
+  const sortSelect = document.getElementById("doctor-sort-select");
+  const quickPills = document.getElementById("quick-filter-pills");
   const resetBtn = document.getElementById("reset-filters-btn");
   const specialtiesGrid = document.getElementById("specialties-grid");
 
@@ -85,6 +111,34 @@ function setupFiltering() {
     updateDirectory();
   });
 
+  modeSelect?.addEventListener("change", (event) => {
+    state.mode = event.target.value;
+    updateDirectory();
+  });
+
+  sortSelect?.addEventListener("change", (event) => {
+    state.sortBy = event.target.value;
+    updateDirectory();
+  });
+
+  quickPills?.addEventListener("click", (event) => {
+    const pill = event.target.closest(".filter-pill");
+    if (!pill) return;
+    if (pill.dataset.quickMode) {
+      state.mode = state.mode === pill.dataset.quickMode ? "all" : pill.dataset.quickMode;
+    } else if (pill.dataset.quickFilter !== undefined) {
+      const next = pill.dataset.quickFilter;
+      if (!next) {
+        state.query = "";
+        state.specialty = "all";
+        state.mode = "all";
+      } else {
+        state.query = state.query.toLowerCase() === next.toLowerCase() ? "" : next;
+      }
+    }
+    updateDirectory();
+  });
+
   specialtiesGrid?.addEventListener("click", (event) => {
     const card = event.target.closest("[data-specialty]");
     if (!card) return;
@@ -97,6 +151,8 @@ function setupFiltering() {
   resetBtn?.addEventListener("click", () => {
     state.query = "";
     state.specialty = "all";
+    state.mode = "all";
+    state.sortBy = "rating";
     updateDirectory();
   });
 }
