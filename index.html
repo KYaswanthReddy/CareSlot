@@ -215,7 +215,7 @@
                   id="doctor-search-input"
                   class="filter-input"
                   type="search"
-                  placeholder="Search doctor or clinic..."
+                  placeholder="Search doctor, clinic, or insurance..."
                 />
                 <label class="sr-only" for="doctor-specialty-select">Filter by specialty</label>
                 <select id="doctor-specialty-select" class="filter-select">
@@ -227,10 +227,31 @@
                   <option value="Orthopedics">Orthopedics</option>
                   <option value="Mental Health">Mental Health</option>
                 </select>
+                <label class="sr-only" for="doctor-mode-select">Filter by visit mode</label>
+                <select id="doctor-mode-select" class="filter-select">
+                  <option value="all">All Visit Modes</option>
+                  <option value="In-person">In-person</option>
+                  <option value="Video">Video</option>
+                </select>
+                <label class="sr-only" for="doctor-sort-select">Sort doctors</label>
+                <select id="doctor-sort-select" class="filter-select">
+                  <option value="rating">Top Rated</option>
+                  <option value="fee-asc">Lowest Fee</option>
+                  <option value="slots">Most Open Slots</option>
+                </select>
                 <button type="button" class="btn btn--ghost btn--sm" id="reset-filters-btn">
                   Reset
                 </button>
               </div>
+            </div>
+
+            <div class="quick-filter-pills" id="quick-filter-pills" role="group" aria-label="Quick insurance and care filters">
+              <button type="button" class="filter-pill is-active" data-quick-filter="">All Care</button>
+              <button type="button" class="filter-pill" data-quick-filter="Aetna">Aetna</button>
+              <button type="button" class="filter-pill" data-quick-filter="BlueCross">BlueCross</button>
+              <button type="button" class="filter-pill" data-quick-filter="Cigna">Cigna</button>
+              <button type="button" class="filter-pill" data-quick-filter="Medicare">Medicare</button>
+              <button type="button" class="filter-pill" data-quick-mode="Video">Video Visits</button>
             </div>
 
             <div class="doctors-grid" id="doctors-grid"></div>
