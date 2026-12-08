@@ -280,6 +280,52 @@
       </main>
     </div>
 
+    <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px">Confirm CareSlot</span>
+            <h2 id="booking-modal-title">Book Appointment</h2>
+          </div>
+          <button type="button" class="icon-close-btn" id="close-booking-modal" aria-label="Close booking dialog">
+            ✕
+          </button>
+        </div>
+
+        <form id="booking-form" class="modal-body">
+          <div class="booking-summary" id="booking-doctor-summary"></div>
+
+          <div class="form-group">
+            <label for="booking-slot-select">Select Time Slot</label>
+            <div class="modal-slots-grid" id="modal-slots-grid"></div>
+            <input type="hidden" id="booking-slot-select" name="slot" required />
+          </div>
+
+          <div class="form-group">
+            <label for="booking-visit-type">Visit Mode</label>
+            <select id="booking-visit-type" name="mode" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-name">Patient Full Name</label>
+            <input id="patient-name" name="patientName" type="text" required placeholder="e.g., Jordan Rivera" />
+          </div>
+
+          <div class="form-group">
+            <label for="patient-phone">Phone or Email</label>
+            <input id="patient-phone" name="contact" type="text" required placeholder="e.g., jordan@example.com" />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn--ghost" id="cancel-booking-btn">Cancel</button>
+            <button type="submit" class="btn btn--primary">Confirm Slot</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast-banner" role="status" aria-live="polite" hidden></div>
+
     <script type="module" src="./scripts/main.js"></script>
   </body>
 </html>
