@@ -8,8 +8,13 @@
   .specialties-grid,
   .doctors-grid,
   .steps-grid,
-  .testimonials-grid {
+  .testimonials-grid,
+  .guides-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clinics-grid {
+    grid-template-columns: 1fr;
   }
 
   .footer-grid {
@@ -48,8 +53,21 @@
   .doctors-grid,
   .steps-grid,
   .testimonials-grid,
+  .clinics-grid,
+  .guides-grid,
+  .clinic-card__details,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .filter-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .filter-controls .filter-input,
+  .filter-controls .filter-select {
+    flex: 1 1 160px;
   }
 
   .cta-banner {
