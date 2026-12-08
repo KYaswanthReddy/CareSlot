@@ -1,0 +1,145 @@
+import { SPECIALTIES } from "../data/specialties.js";
+import { DOCTORS } from "../data/doctors.js";
+import { TESTIMONIALS } from "../data/testimonials.js";
+import { renderSpecialties, renderDoctors } from "./renderDoctors.js";
+import { filterDoctors } from "./filters.js";
+import { setupBookingModal } from "./booking.js";
+import { setupAppointmentsDrawer } from "./appointments.js";
+import { setupFaqAccordion } from "./faq.js";
+import { setupNewsletterForm } from "./newsletter.js";
+
+const state = {
+  query: "",
+  specialty: "all",
+};
+
+function setupMobileMenu() {
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const drawer = document.getElementById("mobile-nav-drawer");
+  if (!toggleBtn || !drawer) return;
+
+  toggleBtn.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    toggleBtn.setAttribute("aria-expanded", String(!isOpen));
+    drawer.hidden = isOpen;
+  });
+
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggleBtn.setAttribute("aria-expanded", "false");
+      drawer.hidden = true;
+    });
+  });
+}
+
+function updateDirectory() {
+  const specialtiesGrid = document.getElementById("specialties-grid");
+  const doctorsGrid = document.getElementById("doctors-grid");
+  const countEl = document.getElementById("doctors-result-count");
+  const specialtySelect = document.getElementById("doctor-specialty-select");
+  const searchInput = document.getElementById("doctor-search-input");
+
+  if (specialtySelect && specialtySelect.value !== state.specialty) {
+    specialtySelect.value = state.specialty;
+  }
+  if (searchInput && searchInput.value !== state.query) {
+    searchInput.value = state.query;
+  }
+
+  const filtered = filterDoctors(DOCTORS, state);
+  renderSpecialties(specialtiesGrid, SPECIALTIES, state.specialty);
+  renderDoctors(doctorsGrid, filtered);
+
+  if (countEl) {
+    const label = state.specialty === "all" ? "all specialties" : state.specialty;
+    countEl.textContent = `Showing ${filtered.length} clinician${
+      filtered.length === 1 ? "" : "s"
+    } in ${label}.`;
+  }
+}
+
+function setupFiltering() {
+  const heroForm = document.getElementById("hero-search-form");
+  const heroQuery = document.getElementById("hero-query");
+  const heroSpecialty = document.getElementById("hero-specialty");
+  const searchInput = document.getElementById("doctor-search-input");
+  const specialtySelect = document.getElementById("doctor-specialty-select");
+  const resetBtn = document.getElementById("reset-filters-btn");
+  const specialtiesGrid = document.getElementById("specialties-grid");
+
+  heroForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.query = heroQuery?.value || "";
+    state.specialty = heroSpecialty?.value || "all";
+    updateDirectory();
+    document.getElementById("doctors")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  searchInput?.addEventListener("input", (event) => {
+    state.query = event.target.value;
+    updateDirectory();
+  });
+
+  specialtySelect?.addEventListener("change", (event) => {
+    state.specialty = event.target.value;
+    updateDirectory();
+  });
+
+  specialtiesGrid?.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-specialty]");
+    if (!card) return;
+    const chosen = card.dataset.specialty;
+    state.specialty = state.specialty === chosen ? "all" : chosen;
+    updateDirectory();
+    document.getElementById("doctors")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    state.query = "";
+    state.specialty = "all";
+    updateDirectory();
+  });
+}
+
+function renderTestimonials() {
+  const container = document.getElementById("testimonials-grid");
+  if (!container) return;
+
+  container.innerHTML = TESTIMONIALS.map(
+    (item) => `
+      <article class="testimonial-card">
+        <div>
+          <p class="testimonial-stars" aria-label="${item.rating} out of 5 stars">${"★".repeat(item.rating)}</p>
+          <p class="testimonial-quote">"${item.quote}"</p>
+        </div>
+        <div class="testimonial-author">
+          <strong>${item.author}</strong>
+          <span>${item.context}</span>
+        </div>
+      </article>
+    `
+  ).join("");
+}
+
+function setupEscapeHandler() {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const bookingModal = document.getElementById("booking-modal");
+    const appointmentsDrawer = document.getElementById("appointments-drawer");
+    if (bookingModal && !bookingModal.hidden) bookingModal.hidden = true;
+    if (appointmentsDrawer && !appointmentsDrawer.hidden) appointmentsDrawer.hidden = true;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupMobileMenu();
+  setupFiltering();
+  setupEscapeHandler();
+  updateDirectory();
+  renderTestimonials();
+  setupFaqAccordion();
+  setupNewsletterForm();
+
+  const { addAppointment } = setupAppointmentsDrawer();
+  setupBookingModal({ onConfirmBooking: addAppointment });
+});
