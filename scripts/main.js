@@ -236,6 +236,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFaqAccordion();
   setupNewsletterForm();
 
-  const { addAppointment } = setupAppointmentsDrawer();
+  const { addAppointment } = setupAppointmentsDrawer({
+    onChange: () => updateDirectory(),
+  });
   setupBookingModal({ onConfirmBooking: addAppointment });
 });
