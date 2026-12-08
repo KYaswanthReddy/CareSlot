@@ -324,6 +324,21 @@
       </div>
     </div>
 
+    <div class="drawer-backdrop" id="appointments-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <aside class="drawer-panel">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px">Your Schedule</span>
+            <h2 id="drawer-title">My Bookings</h2>
+          </div>
+          <button type="button" class="icon-close-btn" id="close-appointments-drawer" aria-label="Close bookings drawer">
+            ✕
+          </button>
+        </div>
+        <div class="appointments-list" id="appointments-list"></div>
+      </aside>
+    </div>
+
     <div class="toast" id="toast-banner" role="status" aria-live="polite" hidden></div>
 
     <script type="module" src="./scripts/main.js"></script>

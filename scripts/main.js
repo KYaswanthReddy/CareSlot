@@ -2,6 +2,8 @@ import { SPECIALTIES } from "../data/specialties.js";
 import { DOCTORS } from "../data/doctors.js";
 import { renderSpecialties, renderDoctors } from "./renderDoctors.js";
 import { filterDoctors } from "./filters.js";
+import { setupBookingModal } from "./booking.js";
+import { setupAppointmentsDrawer } from "./appointments.js";
 
 const state = {
   query: "",
@@ -100,4 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
   setupFiltering();
   updateDirectory();
+
+  const { addAppointment } = setupAppointmentsDrawer();
+  setupBookingModal({ onConfirmBooking: addAppointment });
 });
