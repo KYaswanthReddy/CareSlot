@@ -195,6 +195,47 @@
             <div class="specialties-grid" id="specialties-grid"></div>
           </div>
         </section>
+
+        <section class="section section--alt" id="doctors" aria-labelledby="doctors-heading">
+          <div class="container">
+            <div class="doctors-toolbar">
+              <div class="section-header" style="margin-bottom: 0">
+                <span class="eyebrow">Live Availability</span>
+                <h2 class="section-title" id="doctors-heading">
+                  Verified doctors with open slots
+                </h2>
+                <p class="section-subtitle" id="doctors-result-count">
+                  Select a time slot below to confirm your appointment.
+                </p>
+              </div>
+
+              <div class="filter-controls">
+                <label class="sr-only" for="doctor-search-input">Filter doctors</label>
+                <input
+                  id="doctor-search-input"
+                  class="filter-input"
+                  type="search"
+                  placeholder="Search doctor or clinic..."
+                />
+                <label class="sr-only" for="doctor-specialty-select">Filter by specialty</label>
+                <select id="doctor-specialty-select" class="filter-select">
+                  <option value="all">All Specialties</option>
+                  <option value="General Care">General Care</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Dermatology">Dermatology</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Mental Health">Mental Health</option>
+                </select>
+                <button type="button" class="btn btn--ghost btn--sm" id="reset-filters-btn">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="doctors-grid" id="doctors-grid"></div>
+          </div>
+        </section>
       </main>
     </div>
 
