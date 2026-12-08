@@ -5,6 +5,7 @@ import { renderSpecialties, renderDoctors } from "./renderDoctors.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
 import { setupAppointmentsDrawer } from "./appointments.js";
+import { setupFaqAccordion } from "./faq.js";
 
 const state = {
   query: "",
@@ -124,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFiltering();
   updateDirectory();
   renderTestimonials();
+  setupFaqAccordion();
 
   const { addAppointment } = setupAppointmentsDrawer();
   setupBookingModal({ onConfirmBooking: addAppointment });
