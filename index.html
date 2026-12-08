@@ -316,6 +316,21 @@
           </div>
         </section>
 
+        <section class="section" id="care-guides" aria-labelledby="guides-heading">
+          <div class="container">
+            <div class="section-header">
+              <span class="eyebrow">Patient Resources</span>
+              <h2 class="section-title" id="guides-heading">
+                Visit prep &amp; preventive care guides
+              </h2>
+              <p class="section-subtitle">
+                Short checklists written with CareSlot clinicians so every visit starts smoothly.
+              </p>
+            </div>
+            <div class="guides-grid" id="guides-grid"></div>
+          </div>
+        </section>
+
         <section class="section section--alt" id="testimonials" aria-labelledby="testimonials-heading">
           <div class="container">
             <div class="section-header section-header--center">
@@ -485,6 +500,21 @@
         </div>
         <div class="appointments-list" id="appointments-list"></div>
       </aside>
+    </div>
+
+    <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" id="guide-modal-category" style="margin-bottom: 4px">Care Guide</span>
+            <h2 id="guide-modal-title">Visit Checklist</h2>
+          </div>
+          <button type="button" class="icon-close-btn" id="close-guide-modal" aria-label="Close care guide dialog">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body" id="guide-modal-body"></div>
+      </div>
     </div>
 
     <div class="toast" id="toast-banner" role="status" aria-live="polite" hidden></div>
