@@ -370,6 +370,11 @@
                 <p class="section-subtitle">
                   Join 9,400+ patients receiving weekly preventive care reminders and priority clinic openings.
                 </p>
+                <div class="cta-banner__actions">
+                  <button type="button" class="btn btn--secondary btn--sm" id="open-partner-modal-btn">
+                    Partner Your Clinic
+                  </button>
+                </div>
               </div>
 
               <form class="cta-form" id="newsletter-form" novalidate>
@@ -386,6 +391,17 @@
                 <p class="cta-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
               </form>
             </div>
+          </div>
+        </section>
+
+        <section class="emergency-notice" id="emergency-notice" aria-label="Emergency care guidance">
+          <div class="container emergency-notice__inner">
+            <strong>Medical Emergency Notice:</strong>
+            <span>
+              CareSlot is for scheduled clinic and telehealth visits. If you are experiencing chest pain,
+              difficulty breathing, or a life-threatening emergency, call <strong>911</strong> or go to
+              the nearest emergency department immediately.
+            </span>
           </div>
         </section>
       </main>
@@ -479,6 +495,11 @@
             <input id="patient-phone" name="contact" type="text" required placeholder="e.g., jordan@example.com" />
           </div>
 
+          <div class="form-group">
+            <label for="patient-notes">Visit Reason / Notes (Optional)</label>
+            <input id="patient-notes" name="notes" type="text" maxlength="160" placeholder="e.g., Annual checkup or follow-up" />
+          </div>
+
           <div class="modal-footer">
             <button type="button" class="btn btn--ghost" id="cancel-booking-btn">Cancel</button>
             <button type="submit" class="btn btn--primary">Confirm Slot</button>
@@ -514,6 +535,38 @@
           </button>
         </div>
         <div class="modal-body" id="guide-modal-body"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="partner-modal" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px">For Clinics</span>
+            <h2 id="partner-modal-title">Join the CareSlot Network</h2>
+          </div>
+          <button type="button" class="icon-close-btn" id="close-partner-modal" aria-label="Close clinic partner dialog">
+            ✕
+          </button>
+        </div>
+        <form id="partner-form" class="modal-body">
+          <div class="form-group">
+            <label for="partner-clinic-name">Clinic or Practice Name</label>
+            <input id="partner-clinic-name" name="clinicName" type="text" required placeholder="e.g., Lakeside Family Medicine" />
+          </div>
+          <div class="form-group">
+            <label for="partner-specialty">Primary Specialty</label>
+            <input id="partner-specialty" name="specialty" type="text" required placeholder="e.g., Primary Care, Pediatrics" />
+          </div>
+          <div class="form-group">
+            <label for="partner-email">Clinic Coordinator Email</label>
+            <input id="partner-email" name="email" type="email" required placeholder="coordinator@clinic.org" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn--ghost" id="cancel-partner-btn">Cancel</button>
+            <button type="submit" class="btn btn--primary">Request Onboarding</button>
+          </div>
+        </form>
       </div>
     </div>
 
