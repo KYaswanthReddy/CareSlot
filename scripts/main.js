@@ -5,6 +5,7 @@ import { TESTIMONIALS } from "../data/testimonials.js";
 import { renderSpecialties, renderDoctors, buildSlotKey } from "./renderDoctors.js";
 import { renderClinics } from "./renderClinics.js";
 import { setupCareGuides } from "./renderGuides.js";
+import { setupPartnerModal } from "./partnerModal.js";
 import { loadAppointments } from "./storage.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
@@ -232,6 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateDirectory();
   renderClinics(document.getElementById("clinics-grid"), CLINICS);
   setupCareGuides();
+  setupPartnerModal();
   renderTestimonials();
   setupFaqAccordion();
   setupNewsletterForm();
