@@ -121,9 +121,20 @@ function renderTestimonials() {
   ).join("");
 }
 
+function setupEscapeHandler() {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const bookingModal = document.getElementById("booking-modal");
+    const appointmentsDrawer = document.getElementById("appointments-drawer");
+    if (bookingModal && !bookingModal.hidden) bookingModal.hidden = true;
+    if (appointmentsDrawer && !appointmentsDrawer.hidden) appointmentsDrawer.hidden = true;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
   setupFiltering();
+  setupEscapeHandler();
   updateDirectory();
   renderTestimonials();
   setupFaqAccordion();
