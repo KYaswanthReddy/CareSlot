@@ -1,0 +1,18 @@
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Logs & local env
+*.log
+.env
+.env.local
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
