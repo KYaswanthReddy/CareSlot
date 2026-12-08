@@ -80,7 +80,84 @@
         </div>
       </header>
 
-      <main id="main-content"></main>
+      <main id="main-content">
+        <section class="hero" id="top">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <span class="eyebrow">Instant Clinic &amp; Specialist Scheduling</span>
+              <h1 class="hero-title">
+                Book trusted healthcare slots in <span class="text-gradient">under 60 seconds</span>
+              </h1>
+              <p class="hero-subtitle">
+                Compare real-time doctor availability across verified clinics, reserve your preferred
+                time slot with zero phone queues, and manage every visit in one calm place.
+              </p>
+
+              <form class="hero-search" id="hero-search-form" role="search" aria-label="Find a doctor or specialty">
+                <div class="search-field">
+                  <label class="sr-only" for="hero-query">Search doctor, specialty, or clinic</label>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                    <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <input
+                    id="hero-query"
+                    name="query"
+                    type="search"
+                    placeholder="Doctor name, symptom, or clinic..."
+                  />
+                </div>
+                <div class="search-divider" aria-hidden="true"></div>
+                <div class="search-field">
+                  <label class="sr-only" for="hero-specialty">Specialty</label>
+                  <select id="hero-specialty" name="specialty">
+                    <option value="all">All Specialties</option>
+                    <option value="General Care">General Care</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Mental Health">Mental Health</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn--primary">Find Slots</button>
+              </form>
+
+              <div class="hero-highlights">
+                <span><strong>420+</strong> verified clinicians</span>
+                <span><strong>Zero</strong> booking fees</span>
+                <span><strong>24/7</strong> instant confirmation</span>
+              </div>
+            </div>
+
+            <aside class="hero-card" aria-label="Sample live slot preview">
+              <div class="hero-card__header">
+                <div>
+                  <p class="hero-card__eyebrow">Next Available Today</p>
+                  <h2 class="hero-card__title">Dr. Maya Lin, MD</h2>
+                  <p class="hero-card__meta">Cardiology · Harborview Medical Clinic</p>
+                </div>
+                <span class="status-pill status-pill--live">Live</span>
+              </div>
+
+              <div class="hero-card__slots">
+                <span class="slot-chip slot-chip--active">10:30 AM</span>
+                <span class="slot-chip">11:15 AM</span>
+                <span class="slot-chip">02:00 PM</span>
+                <span class="slot-chip">04:30 PM</span>
+              </div>
+
+              <div class="hero-card__footer">
+                <div>
+                  <span class="hero-card__rating">★ 4.96 (318 reviews)</span>
+                  <span class="hero-card__mode">In-person &amp; Video</span>
+                </div>
+                <a class="btn btn--primary btn--sm" href="#doctors">Reserve Slot</a>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
     </div>
 
     <script type="module" src="./scripts/main.js"></script>
