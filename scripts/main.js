@@ -1,7 +1,9 @@
 import { SPECIALTIES } from "../data/specialties.js";
 import { DOCTORS } from "../data/doctors.js";
+import { CLINICS } from "../data/clinics.js";
 import { TESTIMONIALS } from "../data/testimonials.js";
 import { renderSpecialties, renderDoctors, buildSlotKey } from "./renderDoctors.js";
+import { renderClinics } from "./renderClinics.js";
 import { loadAppointments } from "./storage.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
@@ -152,6 +154,17 @@ function setupFiltering() {
     document.getElementById("doctors")?.scrollIntoView({ behavior: "smooth" });
   });
 
+  const clinicsGrid = document.getElementById("clinics-grid");
+  clinicsGrid?.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-filter-clinic]");
+    if (!trigger) return;
+    state.query = trigger.dataset.filterClinic;
+    state.specialty = "all";
+    state.mode = "all";
+    updateDirectory();
+    document.getElementById("doctors")?.scrollIntoView({ behavior: "smooth" });
+  });
+
   resetBtn?.addEventListener("click", () => {
     state.query = "";
     state.specialty = "all";
@@ -216,6 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFiltering();
   setupEscapeHandler();
   updateDirectory();
+  renderClinics(document.getElementById("clinics-grid"), CLINICS);
   renderTestimonials();
   setupFaqAccordion();
   setupNewsletterForm();
