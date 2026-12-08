@@ -1,5 +1,6 @@
 import { SPECIALTIES } from "../data/specialties.js";
 import { DOCTORS } from "../data/doctors.js";
+import { TESTIMONIALS } from "../data/testimonials.js";
 import { renderSpecialties, renderDoctors } from "./renderDoctors.js";
 import { filterDoctors } from "./filters.js";
 import { setupBookingModal } from "./booking.js";
@@ -98,10 +99,31 @@ function setupFiltering() {
   });
 }
 
+function renderTestimonials() {
+  const container = document.getElementById("testimonials-grid");
+  if (!container) return;
+
+  container.innerHTML = TESTIMONIALS.map(
+    (item) => `
+      <article class="testimonial-card">
+        <div>
+          <p class="testimonial-stars" aria-label="${item.rating} out of 5 stars">${"★".repeat(item.rating)}</p>
+          <p class="testimonial-quote">"${item.quote}"</p>
+        </div>
+        <div class="testimonial-author">
+          <strong>${item.author}</strong>
+          <span>${item.context}</span>
+        </div>
+      </article>
+    `
+  ).join("");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
   setupFiltering();
   updateDirectory();
+  renderTestimonials();
 
   const { addAppointment } = setupAppointmentsDrawer();
   setupBookingModal({ onConfirmBooking: addAppointment });

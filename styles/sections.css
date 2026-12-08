@@ -477,3 +477,43 @@
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
+
+/* Testimonials */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-stars {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+}
+
+.testimonial-quote {
+  font-size: var(--text-base);
+  color: var(--color-ink);
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.testimonial-author span {
+  font-size: var(--text-xs);
+  color: var(--color-ink-subtle);
+}
