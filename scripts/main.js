@@ -177,6 +177,25 @@ function renderTestimonials() {
   ).join("");
 }
 
+function setupHeroPreviewCard() {
+  const slotsContainer = document.getElementById("hero-card-slots");
+  const reserveBtn = document.getElementById("hero-reserve-btn");
+  if (!slotsContainer || !reserveBtn) return;
+
+  slotsContainer.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-hero-slot]");
+    if (!chip) return;
+    const chosenSlot = chip.dataset.heroSlot;
+
+    slotsContainer.querySelectorAll("[data-hero-slot]").forEach((btn) => {
+      btn.classList.toggle("slot-chip--active", btn === chip);
+    });
+
+    reserveBtn.dataset.bookSlot = chosenSlot;
+    reserveBtn.textContent = `Reserve ${chosenSlot}`;
+  });
+}
+
 function setupEscapeHandler() {
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
@@ -189,6 +208,7 @@ function setupEscapeHandler() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
+  setupHeroPreviewCard();
   setupFiltering();
   setupEscapeHandler();
   updateDirectory();
