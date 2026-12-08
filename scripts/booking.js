@@ -1,4 +1,5 @@
 import { DOCTORS } from "../data/doctors.js";
+import { loadAppointments } from "./storage.js";
 
 /**
  * Show a temporary toast notification in the bottom-right corner.
@@ -29,20 +30,31 @@ export function setupBookingModal({ onConfirmBooking }) {
 
   let activeDoctor = null;
 
+  /**
+   * Check whether a doctor slot is already reserved.
+   */
+  function isSlotReserved(doctorId, slot) {
+    return loadAppointments().some(
+      (item) => item.doctorId === doctorId && item.slot === slot
+    );
+  }
+
   function renderModalSlots(slots, selectedSlot) {
     slotInput.value = selectedSlot;
     slotsGrid.innerHTML = slots
-      .map(
-        (slot) => `
+      .map((slot) => {
+        const reserved = activeDoctor ? isSlotReserved(activeDoctor.id, slot) : false;
+        return `
           <button
             type="button"
-            class="modal-slot-option ${slot === selectedSlot ? "is-selected" : ""}"
+            class="modal-slot-option ${slot === selectedSlot ? "is-selected" : ""} ${reserved ? "is-booked" : ""}"
             data-modal-slot="${slot}"
+            ${reserved ? "disabled" : ""}
           >
-            ${slot}
+            ${reserved ? `${slot} (Booked)` : slot}
           </button>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -60,7 +72,12 @@ export function setupBookingModal({ onConfirmBooking }) {
       .map((mode) => `<option value="${mode}">${mode} Visit</option>`)
       .join("");
 
-    renderModalSlots(doctor.slots, initialSlot || doctor.slots[0]);
+    const preferredSlot =
+      initialSlot && !isSlotReserved(doctor.id, initialSlot)
+        ? initialSlot
+        : doctor.slots.find((slot) => !isSlotReserved(doctor.id, slot)) || doctor.slots[0];
+
+    renderModalSlots(doctor.slots, preferredSlot);
     modal.hidden = false;
     document.getElementById("patient-name")?.focus();
   }
@@ -96,16 +113,23 @@ export function setupBookingModal({ onConfirmBooking }) {
     if (!activeDoctor) return;
 
     const formData = new FormData(form);
+    const chosenSlot = String(formData.get("slot") || "");
+    if (isSlotReserved(activeDoctor.id, chosenSlot)) {
+      showToast(`Slot ${chosenSlot} with ${activeDoctor.name} is already booked.`);
+      return;
+    }
+
     const appointment = {
       id: `${activeDoctor.id}-${Date.now()}`,
       doctorId: activeDoctor.id,
       doctorName: activeDoctor.name,
       specialty: activeDoctor.specialty,
       clinic: activeDoctor.clinic,
-      slot: formData.get("slot"),
+      slot: chosenSlot,
       mode: formData.get("mode"),
       patientName: String(formData.get("patientName") || "").trim(),
       contact: String(formData.get("contact") || "").trim(),
+      notes: String(formData.get("notes") || "").trim(),
       createdAt: new Date().toISOString(),
     };
 
